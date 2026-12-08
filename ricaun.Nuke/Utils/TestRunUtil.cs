@@ -256,6 +256,20 @@ namespace ricaun.Nuke.Utils
             const string IconFailed = ":red_circle:";
             const string IconSkipped = ":yellow_circle:";
             const string IconPassed = ":green_circle:";
+
+            /// <summary>
+            /// Replace icons with Markdown emojis
+            /// </summary>
+            /// <param name="testSummary"></param>
+            /// <returns></returns>
+            public static string ReplaceIconToMarkDown(string testSummary)
+            {
+                return testSummary
+                    .Replace(IconFailed, "🔴")
+                    .Replace(IconSkipped, "🟡")
+                    .Replace(IconPassed, "🟢");
+            }
+
             /// <summary>
             /// GetIcon
             /// </summary>

@@ -17,7 +17,7 @@ namespace ricaun.Nuke.Components
     /// <summary>
     /// IHazTest
     /// </summary>
-    public interface IHazTest : IHazSolution, IHazGitHubActions
+    public interface IHazTest : IHazMainProject, IHazGitHubActions
     {
         /// <summary>
         /// GetTestDirectory
@@ -141,12 +141,28 @@ namespace ricaun.Nuke.Components
 
             var summaryTestReport = TestRunUtil.Markdown.GetSummaryTestReports(resultFiles);
             GitHubSummary(summaryTestReport);
+            TestSummary(summaryTestReport);
 
             foreach (var resultFile in resultFiles)
             {
                 var testReport = TestRunUtil.Markdown.GetDetailsTestReport(resultFile);
                 GitHubSummary(testReport);
+                TestSummary(testReport);
             }
+        }
+
+        void TestSummary(string summaryTestReport)
+        {
+            try
+            {
+                var fileName = "TestSummary.md";
+                var directory = GetTestDirectory(MainProject);
+                var summaryFile = directory / fileName;
+                summaryFile.AppendAllText(TestRunUtil.Markdown.ReplaceIconToMarkDown(summaryTestReport));
+
+                Serilog.Log.Information($"TestSummary: {summaryFile}");
+            }
+            catch { }
         }
 
         /// <summary>

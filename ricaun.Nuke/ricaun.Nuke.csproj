@@ -59,7 +59,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="NuGet.Packaging" Version="*" />
+    <PackageReference Include="NuGet.Packaging" Version="7.*" Condition="$(TargetFramework.StartsWith('net8'))" />
+    <PackageReference Include="NuGet.Packaging" Version="*" Condition="$(TargetFramework.StartsWith('net10'))" />
     <PackageReference Include="System.Security.Cryptography.Xml" Version="8.0.*" Condition="$(TargetFramework.StartsWith('net8'))" />
     <PackageReference Include="System.Security.Cryptography.Xml" Version="9.0.*" Condition="$(TargetFramework.StartsWith('net10'))" />
   </ItemGroup>

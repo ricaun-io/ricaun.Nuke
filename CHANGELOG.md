@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [1.13.2] / 2026-12-08
+### Updated
+- Update `IHazTest` to create file `TestSummary.md` with report similar like the github Action.
+- Update `NuGet.Packaging` to version `7.*` for `net8.0` target framework.
+
 ## [1.13.1] / 2026-11-10
 ### Updated
 - Update `GetGitRepositoryPackageUser` to fix issue when is not `GitHub`.
@@ -484,6 +489,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - First Release
 
 [vNext]: ../../compare/1.0.0...HEAD
+[1.13.2]: ../../compare/1.13.1...1.13.2
 [1.13.1]: ../../compare/1.13.0...1.13.1
 [1.13.0]: ../../compare/1.12.4...1.13.0
 [1.12.4]: ../../compare/1.12.3...1.12.4
