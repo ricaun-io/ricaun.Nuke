@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [1.13.2] / 2026-12-08
 ### Updated
 - Update `IHazTest` to create file `TestSummary.md` with report similar like the github Action.
+- Update `NuGet.Packaging` to version `7.*` for `net8.0` target framework.
 
 ## [1.13.1] / 2026-11-10
 ### Updated
